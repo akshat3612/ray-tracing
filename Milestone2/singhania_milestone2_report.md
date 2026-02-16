@@ -44,7 +44,7 @@ The three images below show the rendered sphere for: (1) serial, (2) OpenMP with
 
 | Serial | OpenMP ($n_t = 32$) | CUDA |
 |:-------------------:|:-------------------:|:-------------------:|
-| ![Serial](Ray_Traced_Sphere_Serial.png){height=30%,width=30%} | ![OpenMP](Ray_Traced_Sphere_Parallel_OMP.png){height=30%,width=30%} | ![CUDA](Ray_Traced_Sphere_Rendering_Local.png){height=30%,width=30%} |
+| ![Serial](Ray_Traced_Sphere_Serial.png){height=30%,width=30%} | ![OpenMP](Ray_Traced_Sphere_Parallel_OMP.png){height=30%,width=30%} | ![CUDA](Ray_Traced_Sphere_GPU.png){height=30%,width=30%} |
 
 ## Results
 
@@ -63,7 +63,7 @@ The three images below show the rendered sphere for: (1) serial, (2) OpenMP with
 
 | Run Type | PRNG | Block Config | Time (s) | Speedup vs Serial |
 |----------|------|-------------|----------|-------------------|
-| GPU | cuRAND (xorwow) | 512 blocks $\times$ 256 threads | 1.20 | 236.3x |
+| GPU | cuRAND | 512 blocks x 256 threads | 1.04 | 273x |
 
 ### Apple M4 Pro (Local)
 
@@ -78,6 +78,6 @@ The three images below show the rendered sphere for: (1) serial, (2) OpenMP with
 
 - The problem exhibits near-linear scaling with OpenMP due to the parallel nature of Monte Carlo ray tracing — each ray is independent with no inter-thread communication in the hot loop. 
 
-- The GPU achieves a 236x speedup over serial, processing 1 billion rays in 1.2 seconds. 
+- The GPU achieves a 273x speedup over serial, processing 1 billion rays in 1.04 seconds. 
 
 - PRNG time accounts for roughly 6% of serial execution time.

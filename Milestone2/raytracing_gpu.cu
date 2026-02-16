@@ -95,9 +95,9 @@ __global__ void processRays(double *G,unsigned long long *rejected_rays,double l
         int i = (W_x + W_max) * grid_scaling;
         int j = (W_z + W_max) * grid_scaling;
 
-        atomicAdd(&G[i*n + j], b);
+        G[i*n + j] += b;
     }
-    atomicAdd(rejected_rays, 1ULL);
+    atomicAdd(rejected_rays, local_rejected);
 }
 
 int main(int argc, char **argv){

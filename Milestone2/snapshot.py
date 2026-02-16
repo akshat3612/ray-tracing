@@ -1,0 +1,19 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+N = 1000
+file = "ray_traced.bin"
+title = "Ray Traced Rendering of the sphere"
+
+# Read binary file (doubles)
+data = np.fromfile(file, dtype=np.float64)
+grid = data.reshape((N, N))
+
+plt.imshow(grid, cmap="gray", origin="lower")
+# plt.colorbar(label="Brightness")
+plt.title(title)
+plt.axis("off")
+
+plt.tight_layout()
+plt.savefig(f"Ray_Traced_Sphere_GPU.png", dpi=300)
+# plt.show()
