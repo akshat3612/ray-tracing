@@ -53,8 +53,8 @@ nvcc -arch=compute_70 -O3 raytracing_gpu.cu -o ray_gpu
 ./ray 4 4 -1 2 2 0 12 0 6
 
 # OpenMP
-export OMP_NUM_THREADS=16
-./ray_omp 4 4 -1 2 2 0 12 0 6
+export OMP_NUM_THREADS=32
+./ray_omp 4 4 -1 2 2 0 12 0 6 32
 
 # CUDA
 ./ray_gpu 4 4 -1 2 2 0 12 0 6
