@@ -1,0 +1,4 @@
+Run Type,PRNG,Processor,Core/Block Size,Time(seconds),Time(seconds) in PRNG
+Serial,PCG,CasLake,1,283.54,18.16
+Multicore,PCG,CasLake,48,6.28,--
+GPU,cuRAND,V100,512x256,1.23,--

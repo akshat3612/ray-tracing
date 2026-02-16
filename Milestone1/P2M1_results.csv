@@ -1,0 +1,7 @@
+Description,Value
+PRNG, PCG32 (pcg-c-basic) 
+Language, C
+Compiler Options, `gcc-15 -O3 -march=native -Wall -ffast-math -lm`
+Number of Rejected Rays, 6464263065
+Caslake - Serial time to Solution (seconds), 327.62
+Other machine - Serial time to Solution (seconds), 147.45 (Apple M4 Pro)
