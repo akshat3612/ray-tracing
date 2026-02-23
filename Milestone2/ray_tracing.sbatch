@@ -11,7 +11,6 @@
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=32
-#SBATCH --threads-per-core=1
 #SBATCH --time=15:00
 
 module load gcc/12.2.0
