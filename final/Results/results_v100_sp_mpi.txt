@@ -1,0 +1,21 @@
+Running for 1000^2 Grid
+Number of Rays : 1000000000
+Window resolution : 1000
+Number of Blocks : 1024
+Threads/Block : 1024
+MPI Ranks : 4
+Kernel time (max): 0.082978(s)
+Total time (max): 0.086848(s)
+Number of Sample Rays: 7463957757
+
+----------------------------------------
+
+Running for 100^2 Grid
+Number of Rays : 1000000000
+Window resolution : 100
+Number of Blocks : 1024
+Threads/Block : 1024
+MPI Ranks : 4
+Kernel time (max): 0.080894(s)
+Total time (max): 0.081985(s)
+Number of Sample Rays: 7464079309

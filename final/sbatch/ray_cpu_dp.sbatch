@@ -16,7 +16,7 @@
 module load gcc/13.2.0
 
 # Compile
-gcc -O3 -march=native -Wall -ffast-math -fopenmp raytracing_omp_dp.c pcg_basic.c -lm -o ray_omp_dp
+dray_omp_dp
 
 echo "Running OMP Ray_Tracing with 1 Thread (Serial) 1000x1000 grid"
 ./ray_omp_dp 1000000000 1000 1

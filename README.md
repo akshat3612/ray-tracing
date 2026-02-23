@@ -77,3 +77,61 @@ python3 snapshot.py
 | `timer.c/h` | Wall clock timing utility |
 | `snapshot.py` | Matplotlib visualization script |
 | `ray_tracing.sbatch` | SLURM batch script |
+
+
+
+# Project 2 (Final) — Monte Carlo Ray Tracing (CUDA)
+
+**Akshat Singhania** 
+
+## Build
+
+```bash
+module load cuda/12.6 gcc/13.2.0
+
+make ARCH=sm_70 gpu       # V100
+make ARCH=sm_80 gpu       # A100
+make ARCH=sm_75 gpu       # RTX 6000
+make cpu                  # OpenMP (SP + DP)
+make mpi                  # MPI + CUDA
+make clean                # remove binaries
+```
+
+## Run
+
+```bash
+# Single GPU: ./binary <nrays> <ngrid> <nblocks> <ntpb>
+./raytrace_sp 1000000000 1000 512 1024
+./raytrace_dp 1000000000 1000 512 512
+
+# CPU OpenMP: ./binary <nrays> <ngrid> <nthreads>
+./ray_omp_dp 1000000000 1000 48
+
+# Multi-GPU: mpirun -np <ngpus> ./binary <nrays> <ngrid> <nblocks> <ntpb>
+mpirun -np 4 ./raytrace_dp_mpi 1000000000 1000 1024 1024
+
+# Generate snapshot
+python3 snapshot.py
+```
+
+## Slurm
+
+```bash
+sbatch ray_v100_sp.sbatch        # benchmark sweep
+sbatch snap_v100_dp_1000.sbatch  # snapshot generation
+```
+
+## Files
+
+| File | Description |
+|------|-------------|
+| `raytracing_sp.cu` / `raytracing_dp.cu` | CUDA single-GPU (SP / DP) |
+| `raytracing_sp_mpi.cu` / `raytracing_dp_mpi.cu` | MPI+CUDA multi-GPU (SP / DP) |
+| `raytracing_omp_sp.c` / `raytracing_omp_dp.c` | OpenMP CPU (SP / DP) |
+| `pcg_basic.c` / `pcg_basic.h` | PCG32 RNG for CPU |
+| `snapshot.py` | Generate sphere PNG from binary grid |
+| `ray_*.sbatch` | Benchmark sweep jobs |
+| `snap_*.sbatch` | Snapshot generation jobs |
+| `results_*.txt` | Raw benchmark output |
+| `HW2_Final_A_Singhania.md` | Full report (pandoc → PDF) |
+| `Makefile` | Build all targets |

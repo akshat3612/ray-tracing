@@ -3,14 +3,14 @@
 #   make all          — build all GPU and CPU targets
 #   make gpu          — build single-GPU targets only
 #   make mpi          — build multi-GPU (MPI) targets only
-#   make cpu          — build CPU target only
+#   make cpu          — build CPU targets only
 #   make clean        — remove binaries
-
-# ---- Configuration ----
-# Set ARCH based on your GPU:
-#   V100  = sm_70
+#
+# Set ARCH for your GPU: make ARCH=sm_80 gpu
+#   V100  = sm_70 (default)
 #   A100  = sm_80
 #   RTX6000 = sm_75
+
 ARCH ?= sm_70
 
 NVCC      = nvcc
@@ -19,14 +19,11 @@ NVCCFLAGS = -arch=$(ARCH) -O3
 GCC       = gcc
 GCCFLAGS  = -O3 -fopenmp
 
-# MPI flags (auto-detected from mpicc)
-MPI_CFLAGS  = $(shell mpicc --showme:compile 2>/dev/null)
-MPI_LDFLAGS = $(shell mpicc --showme:link 2>/dev/null)
+MPI_FLAGS = -lmpi
 
-# ---- Targets ----
 GPU_TARGETS = raytrace_sp raytrace_dp
 MPI_TARGETS = raytrace_sp_mpi raytrace_dp_mpi
-CPU_TARGETS = ray_omp
+CPU_TARGETS = ray_omp_sp ray_omp_dp
 
 .PHONY: all gpu mpi cpu clean
 
@@ -47,13 +44,16 @@ raytrace_dp: raytracing_dp.cu
 
 # Multi-GPU (MPI + CUDA)
 raytrace_sp_mpi: raytracing_sp_mpi.cu
-	$(NVCC) $(NVCCFLAGS) $< -o $@ $(MPI_CFLAGS) $(MPI_LDFLAGS)
+	$(NVCC) $(NVCCFLAGS) $< -o $@ $(MPI_FLAGS)
 
 raytrace_dp_mpi: raytracing_dp_mpi.cu
-	$(NVCC) $(NVCCFLAGS) $< -o $@ $(MPI_CFLAGS) $(MPI_LDFLAGS)
+	$(NVCC) $(NVCCFLAGS) $< -o $@ $(MPI_FLAGS)
 
 # CPU (OpenMP)
-ray_omp: raytracing_omp_dp.c pcg_basic.c
+ray_omp_sp: raytracing_omp_sp.c pcg_basic.c
+	$(GCC) $(GCCFLAGS) $^ -o $@ -lm
+
+ray_omp_dp: raytracing_omp_dp.c pcg_basic.c
 	$(GCC) $(GCCFLAGS) $^ -o $@ -lm
 
 clean:

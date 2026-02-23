@@ -1,5 +1,5 @@
 ---
-geometry: margin=0.5in
+geometry: margin=0.75in
 header-includes:
   - \usepackage{graphicx}
   - \usepackage{float}
@@ -39,7 +39,7 @@ benchmarked across serial CPU, multicore CPU (OpenMP), and three NVIDIA GPUs usi
 
 ### Table 1: Single Precision (SP) Results
 
-| Processor | Grid | Total Time (s) | Kernel Time (s) | Blocks/TPB | Cores/Threads | Samples |
+| Processor | Grid | Total Time (s) | Kernel Time (s) | Blocks/TPB | Cores | Samples |
 |-----------|------|---------------|-----------------|------------|---------------|---------|
 | A100 | 1000^2 | 0.1380 | 0.1343 | 512/1024 | 524,288 | 7,464,085,823  |
 | A100 | 100^2 | 0.1354 | 0.1344 | 512/1024 | 524,288 | 7,464,116,460 | 
@@ -47,16 +47,16 @@ benchmarked across serial CPU, multicore CPU (OpenMP), and three NVIDIA GPUs usi
 | V100 | 100^2 | 0.2734 | 0.2723 | 1024/1024 | 1,048,576 | 7,464,116,841 | 
 | RTX6000 | 1000^2 | 0.6388 | 0.6353 | 1024/256 | 262,144 | 7,463,974,329 |
 | RTX6000 | 100^2 | 0.6363 | 0.6353 | 1024/256 | 262,144 | 7,463,756,967 |
-| CPU Serial | 1000^2 | 288.00 | 288.00 | — | 1 | 7,464,147,584 | 1.0x |
-| CPU Serial | 100^2 | 287.50 | 287.50 | — | 1 | 7,464,055,626 | 1.0x |
-| CPU OMP-48 | 1000^2 | 6.00 | 6.00 | — | 48 | 7,464,101,371 |
-| CPU OMP-48 | 100^2 | 6.00 | 6.00 | — | 48 | 7,464,172,160 |
-| > 1 GPU* | 1000^2 | — | — | — | — | — |
-| > 1 GPU* | 100^2 | — | — | — | — | — |
+| Caslake Serial | 1000^2 | 288.00 | 288.00 | — | 1 | 7,464,147,584 |
+| Caslake Serial | 100^2 | 287.50 | 287.50 | — | 1 | 7,464,055,626 |
+| Caslake OMP-48 | 1000^2 | 6.00 | 6.00 | — | 48 | 7,464,101,371 |
+| Caslake OMP-48 | 100^2 | 6.00 | 6.00 | — | 48 | 7,464,172,160 |
+| 4 x V100 | 1000^2 | 0.0868 | 0.0829 | 1024/1024 | — | 7,463,957,757 |
+| 4 x V100 | 100^2 | 0.0830 | 0.0809 | 1024/1024 | — | 7,464,079,309 |
 
 ### Table 2: Double Precision (DP) Results
 
-| Processor | Grid | Total Time (s) | Kernel Time (s) | Blocks/TPB | Cores/Threads | Samples |
+| Processor | Grid | Total Time (s) | Kernel Time (s) | Blocks/TPB | Cores | Samples |
 |-----------|------|---------------|-----------------|------------|---------------|---------|
 | A100 | 1000^2 | 0.2714 | 0.2650 | 512/512 | 262,144 | 7,464,302,457 |
 | A100 | 100^2 | 0.2677 | 0.2666 | 1024/512 | 524,288 | 7,464,153,430 |
@@ -64,29 +64,49 @@ benchmarked across serial CPU, multicore CPU (OpenMP), and three NVIDIA GPUs usi
 | V100 | 100^2 | 0.5490 | 0.5478 | 1024/1024 | 1,048,576 | 7,464,389,751 |
 | RTX6000 | 1000^2 | 7.9344 | 7.9283 | 1024/128 | 131,072 | 7,463,886,856 |
 | RTX6000 | 100^2 | 7.9288 | 7.9277 | 1024/128 | 131,072 | 7,463,984,221 |
-| CPU Serial | 1000^2 | 282.01 | 282.01 | — | 1 | 7,464,185,223 |
-| CPU Serial | 100^2 | 279.98 | 279.98 | — | 1 | 7,464,014,308 |
-| CPU OMP-48 | 1000^2 | 6.09 | 6.09 | — | 48 | 7,464,342,423 |
-| CPU OMP-48 | 100^2 | 5.92 | 5.92 | — | 48 | 7,464,226,081 |
-| > 1 GPU* | 1000^2 | — | — | — | — | — |
-| > 1 GPU* | 100^2 | — | — | — | — | — |
-
-> *Multi-GPU rows pending MPI benchmark results on multi-GPU nodes.*
+| Caslake Serial | 1000^2 | 282.01 | 282.01 | — | 1 | 7,464,185,223 |
+| Caslake Serial | 100^2 | 279.98 | 279.98 | — | 1 | 7,464,014,308 |
+| Caslake OMP-48 | 1000^2 | 6.09 | 6.09 | — | 48 | 7,464,342,423 |
+| Caslake OMP-48 | 100^2 | 5.92 | 5.92 | — | 48 | 7,464,226,081 |
+| 4 x V100 | 1000^2 | 0.1734 | 0.1655 | 1024/1024 | — | 7463847771 |
+| 4 x V100 | 100^2 | 0.1517 | 0.1505 | 1024/1024 | — | 7464288724 |
 
 ---
 
 ## 3. Solution Images
-
 Ray-traced sphere renderings from the V100 double-precision kernel:
-
+Ray-traced sphere renderings (DP) across all platforms (1 billion rays each).
+Left: 100×100 grid. Right: 1000×1000 grid.
 | 100×100 Grid | 1000×1000 Grid |
-|:---:|:---:|
-| ![100^2](Ray_Traced_Sphere_V100_DP_100.png) | ![1000^2](Ray_Traced_Sphere_V100_DP.png) |
 
-The 100×100 grid shows visible pixelation, while the 1000×1000 grid produces a smooth sphere
-with correct diffuse shading from the point light source at (4, 4, -1). Both images are
-produced from 1 billion rays — the grid resolution only affects the output binning, not the
-computation time (confirmed by the near-identical kernel times across grid sizes).
+### A100
+
+![](Ray_Traced_Sphere_A100_DP_100.png){ width=45% }\ ![](Ray_Traced_Sphere_A100_DP_1000.png){ width=45% }
+
+### V100
+
+![](Ray_Traced_Sphere_V100_DP_100.png){ width=45% }\ ![](Ray_Traced_Sphere_V100_DP_1000.png){ width=45% }
+
+### RTX 6000
+
+![](Ray_Traced_Sphere_RTX6000_DP_100.png){ width=45% }\ ![](Ray_Traced_Sphere_RTX6000_DP_1000.png){ width=45% }
+
+### Caslake Serial
+
+![](Ray_Traced_Sphere_CASLAKE_SERIAL_DP_100.png){ width=45% }\ ![](Ray_Traced_Sphere_CASLAKE_SERIAL_DP_1000.png){ width=45% }
+
+### Caslake Parallel (OMP-48)
+
+![](Ray_Traced_Sphere_CASLAKE_OMP_DP_100.png){ width=45% }\ ![](Ray_Traced_Sphere_CASLAKE_OMP_DP_1000.png){ width=45% }
+
+### MPI + CUDA (4× V100)
+
+![](Ray_Traced_Sphere_MPI_CUDA_100.png){ width=45% }\ ![](Ray_Traced_Sphere_MPI_CUDA_1000.png){ width=45% }
+
+The 100×100 grids show visible pixelation while the 1000×1000 grids produce smooth sphere
+renderings with correct diffuse shading from the point light source at (4, 4, -1). Both grid
+sizes are produced from 1 billion rays; the grid resolution only affects the output binning,
+not the computation time (confirmed by the near-identical kernel times across grid sizes).
 
 ---
 
@@ -114,8 +134,12 @@ computation time (confirmed by the near-identical kernel times across grid sizes
 - **Best DP config:** 1024 blocks × 128 TPB = 131,072 threads
 - SP performance is respectable at 0.635s (~460× over serial)
 - **DP is catastrophically slow at ~7.93s** — barely faster than 48-thread OMP (6s)
-- This is expected: Turing GPUs have **1/32 DP throughput** (2 DP FMA units per SM vs 64 SP)
 - The RTX 6000 is unsuitable for double-precision scientific computing
+
+### Multi-GPU (4× V100, MPI + CUDA)
+- SP: 0.083s kernel — **3.3× speedup** over single V100 (0.272s), near-linear scaling
+- DP: 0.166s kernel — **3.3× speedup** over single V100 (0.548s)
+- Slight sub-linear scaling (3.3× instead of 4×) due to MPI_Reduce overhead and load imbalance
 
 ### General CUDA Optimizations Applied
 
@@ -152,16 +176,13 @@ An MPI+CUDA version was implemented for multi-GPU execution:
 
 **Compilation:**
 ```bash
-nvcc -arch=sm_XX -O3 raytracing_sp_mpi.cu -o raytrace_mpi \
-    $(mpicc --showme:compile) $(mpicc --showme:link)
+nvcc -arch=sm_XX -O3 raytracing_dp_mpi.cu -o raytrace_mpi -lmpi
 ```
 
 **Execution:**
 ```bash
-mpirun -np 4 ./raytrace_mpi 1000000000 1000 512 256
+mpirun -np 4 ./raytrace_mpi 1000000000 1000 1024 1024
 ```
-
-Results pending cluster availability for multi-GPU nodes.
 
 ---
 
@@ -186,8 +207,8 @@ gcc -O3 -fopenmp raytracing_omp_dp.c pcg_basic.c -o ray_omp -lm
 ### Multi-GPU (MPI + CUDA)
 ```bash
 module load cuda/12.6 openmpi
-nvcc -arch=sm_70 -O3 raytracing_sp_mpi.cu -o raytrace_mpi \
-    $(mpicc --showme:compile) $(mpicc --showme:link)
+nvcc -arch=sm_70 -O3 raytracing_dp_mpi.cu -o raytrace_mpi -lmpi
+
 mpirun -np 4 ./raytrace_mpi 1000000000 1000 512 256
 ```
 
