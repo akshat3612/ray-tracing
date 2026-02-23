@@ -1,0 +1,138 @@
+sinteractive --exclusive --partition=gpu --gres=gpu:1 --account=mpcs51087 --time=00:20:00
+
+nvidia-smi
+
+
+tesla V100 -> 7.8 TFlops (peak)
+
+
+(base) akshat@Akshats-MacBook-Pro Milestone2 % ./ray_serial 4 4 -1 2 2 0 12 0 6 1
+Light Source at (4.00, 4.00, -1.00)
+Window position (on y-axis at) : 2.00
+Window size : 2.00
+Sphere position at (0.00, 12.00, 0.00)
+Sphere Radius : 6.00
+Window resolution : 1000
+Number of Rays : 1000000000
+Time Taken for PRNG for 7.465 Billion tries: 17.415084 seconds
+Number of Rejected Rays: 6464374422
+Total Time Taken: 137.252915 seconds
+
+(base) akshat@Akshats-MacBook-Pro Milestone2 % ./ray_omp 4 4 -1 2 2 0 12 0 6 4
+Light Source at (4.00, 4.00, -1.00)
+Window position (on y-axis at) : 2.00
+Window size : 2.00
+Sphere position at (0.00, 12.00, 0.00)
+Sphere Radius : 6.00
+Window resolution : 1000
+Number of Rays : 1000000000
+Number of Rejected Rays: 6464428201
+Total Time Taken: 40.263188 seconds
+
+(base) akshat@Akshats-MacBook-Pro Milestone2 % python snapshot.py                                                                             
+(base) akshat@Akshats-MacBook-Pro Milestone2 % ./ray_omp 4 4 -1 2 2 0 12 0 6 8
+Light Source at (4.00, 4.00, -1.00)
+Window position (on y-axis at) : 2.00
+Window size : 2.00
+Sphere position at (0.00, 12.00, 0.00)
+Sphere Radius : 6.00
+Window resolution : 1000
+Number of Rays : 1000000000
+Number of Rejected Rays: 6463900174
+Total Time Taken: 21.410979 seconds
+
+(base) akshat@Akshats-MacBook-Pro Milestone2 % ./ray_omp 4 4 -1 2 2 0 12 0 6 12
+Light Source at (4.00, 4.00, -1.00)
+Window position (on y-axis at) : 2.00
+Window size : 2.00
+Sphere position at (0.00, 12.00, 0.00)
+Sphere Radius : 6.00
+Window resolution : 1000
+Number of Rays : 1000000000
+Number of Rejected Rays: 6463932490
+Total Time Taken: 16.861153 seconds
+
+
+
+
+Caslake
+Running Serial Ray_Tracing
+Light Source at (4.00, 4.00, -1.00)
+Window position (on y-axis at) : 2.00
+Window size : 2.00
+Sphere position at (0.00, 12.00, 0.00)
+Sphere Radius : 6.00
+Window resolution : 1000
+Number of Rays : 1000000000
+Time Taken for PRNG for 7.465 Billion tries: 18.162572 seconds
+Number of Rejected Rays: 6463960624
+Total Time Taken: 283.540246 seconds
+
+Running OMP Ray_Tracing with 4 Threads
+Light Source at (4.00, 4.00, -1.00)
+Window position (on y-axis at) : 2.00
+Window size : 2.00
+Sphere position at (0.00, 12.00, 0.00)
+Sphere Radius : 6.00
+Window resolution : 1000
+Number of Rays : 1000000000
+Number of Rejected Rays: 6463881537
+Total Time Taken: 72.859129 seconds
+
+Running OMP Ray_Tracing with 8 Threads
+Light Source at (4.00, 4.00, -1.00)
+Window position (on y-axis at) : 2.00
+Window size : 2.00
+Sphere position at (0.00, 12.00, 0.00)
+Sphere Radius : 6.00
+Window resolution : 1000
+Number of Rays : 1000000000
+Number of Rejected Rays: 6464249954
+Total Time Taken: 36.456776 seconds
+
+Running OMP Ray_Tracing with 16 Threads
+Light Source at (4.00, 4.00, -1.00)
+Window position (on y-axis at) : 2.00
+Window size : 2.00
+Sphere position at (0.00, 12.00, 0.00)
+Sphere Radius : 6.00
+Window resolution : 1000
+Number of Rays : 1000000000
+Number of Rejected Rays: 6464181919
+Total Time Taken: 18.285917 seconds
+
+Running OMP Ray_Tracing with 32 Threads
+Light Source at (4.00, 4.00, -1.00)
+Window position (on y-axis at) : 2.00
+Window size : 2.00
+Sphere position at (0.00, 12.00, 0.00)
+Sphere Radius : 6.00
+Window resolution : 1000
+Number of Rays : 1000000000
+Number of Rejected Rays: 6463704926
+Total Time Taken: 9.249366 seconds
+
+Running OMP Ray_Tracing with 48 Threads
+Light Source at (4.00, 4.00, -1.00)
+Window position (on y-axis at) : 2.00
+Window size : 2.00
+Sphere position at (0.00, 12.00, 0.00)
+Sphere Radius : 6.00
+Window resolution : 1000
+Number of Rays : 1000000000
+Number of Rejected Rays: 6464225151
+Total Time Taken: 6.279955 seconds
+Done!
+
+
+
+GPU Time
+Light Source at (4.00, 4.00, -1.00)
+Window position (on y-axis at) : 2.00
+Window size : 2.00
+Sphere position at (0.00, 12.00, 0.00)
+Sphere Radius : 6.00
+Window resolution : 1000
+Number of Rays : 1000000000
+ time elapsed: 1.046518(s)
+Number of Rejected Rays: 6464219906

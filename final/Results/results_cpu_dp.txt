@@ -1,0 +1,20 @@
+Running OMP Ray_Tracing with 1 Thread (Serial) 1000x1000 grid
+Window resolution : 1000
+Number of Rays : 1000000000
+Number of Sampled Rays: 7463939783
+Total Time Taken: 282.172210 seconds
+Running OMP Ray_Tracing with 1 Thread (Serial) 100x100 grid
+Window resolution : 100
+Number of Rays : 1000000000
+Number of Sampled Rays: 7464241116
+Total Time Taken: 284.723671 seconds
+Running OMP Ray_Tracing with 32 Thread (OMP) 1000x1000 grid
+Window resolution : 1000
+Number of Rays : 1000000000
+Number of Sampled Rays: 7463940833
+Total Time Taken: 9.063858 seconds
+Running OMP Ray_Tracing with 32 Thread (OMP) 100x100 grid
+Window resolution : 100
+Number of Rays : 1000000000
+Number of Sampled Rays: 7464340851
+Total Time Taken: 8.777003 seconds

@@ -1,0 +1,323 @@
+Running for 1000^2 Grid
+----------------------------------------
+Blocks: 128  Threads: 128
+Number of Rays : 1000000000
+Window resolution : 1000
+Number of Blocks : 128
+Threads/Block : 128
+Kernel time: 1.002403(s)
+Total time: 1.008851(s)
+Number of Sample Rays: 7463924472
+
+----------------------------------------
+Blocks: 128  Threads: 256
+Number of Rays : 1000000000
+Window resolution : 1000
+Number of Blocks : 128
+Threads/Block : 256
+Kernel time: 0.695486(s)
+Total time: 0.701795(s)
+Number of Sample Rays: 7464132021
+
+----------------------------------------
+Blocks: 128  Threads: 512
+Number of Rays : 1000000000
+Window resolution : 1000
+Number of Blocks : 128
+Threads/Block : 512
+Kernel time: 0.657527(s)
+Total time: 0.663806(s)
+Number of Sample Rays: 7464159612
+
+----------------------------------------
+Blocks: 128  Threads: 1024
+Number of Rays : 1000000000
+Window resolution : 1000
+Number of Blocks : 128
+Threads/Block : 1024
+Kernel time: 0.651214(s)
+Total time: 0.657405(s)
+Number of Sample Rays: 7464058752
+
+----------------------------------------
+Blocks: 256  Threads: 128
+Number of Rays : 1000000000
+Window resolution : 1000
+Number of Blocks : 256
+Threads/Block : 128
+Kernel time: 0.693436(s)
+Total time: 0.699814(s)
+Number of Sample Rays: 7464092241
+
+----------------------------------------
+Blocks: 256  Threads: 256
+Number of Rays : 1000000000
+Window resolution : 1000
+Number of Blocks : 256
+Threads/Block : 256
+Kernel time: 0.658692(s)
+Total time: 0.664913(s)
+Number of Sample Rays: 7464000350
+
+----------------------------------------
+Blocks: 256  Threads: 512
+Number of Rays : 1000000000
+Window resolution : 1000
+Number of Blocks : 256
+Threads/Block : 512
+Kernel time: 0.657762(s)
+Total time: 0.664052(s)
+Number of Sample Rays: 7464046081
+
+----------------------------------------
+Blocks: 256  Threads: 1024
+Number of Rays : 1000000000
+Window resolution : 1000
+Number of Blocks : 256
+Threads/Block : 1024
+Kernel time: 0.655057(s)
+Total time: 0.661429(s)
+Number of Sample Rays: 7463916001
+
+----------------------------------------
+Blocks: 512  Threads: 128
+Number of Rays : 1000000000
+Window resolution : 1000
+Number of Blocks : 512
+Threads/Block : 128
+Kernel time: 0.578777(s)
+Total time: 0.585013(s)
+Number of Sample Rays: 7463911636
+
+----------------------------------------
+Blocks: 512  Threads: 256
+Number of Rays : 1000000000
+Window resolution : 1000
+Number of Blocks : 512
+Threads/Block : 256
+Kernel time: 0.660937(s)
+Total time: 0.667194(s)
+Number of Sample Rays: 7464333564
+
+----------------------------------------
+Blocks: 512  Threads: 512
+Number of Rays : 1000000000
+Window resolution : 1000
+Number of Blocks : 512
+Threads/Block : 512
+Kernel time: 0.661653(s)
+Total time: 0.668135(s)
+Number of Sample Rays: 7463788469
+
+----------------------------------------
+Blocks: 512  Threads: 1024
+Number of Rays : 1000000000
+Window resolution : 1000
+Number of Blocks : 512
+Threads/Block : 1024
+Kernel time: 0.579559(s)
+Total time: 0.585812(s)
+Number of Sample Rays: 7464380082
+
+----------------------------------------
+Blocks: 1024  Threads: 128
+Number of Rays : 1000000000
+Window resolution : 1000
+Number of Blocks : 1024
+Threads/Block : 128
+Kernel time: 0.702607(s)
+Total time: 0.709126(s)
+Number of Sample Rays: 7464409877
+
+----------------------------------------
+Blocks: 1024  Threads: 256
+Number of Rays : 1000000000
+Window resolution : 1000
+Number of Blocks : 1024
+Threads/Block : 256
+Kernel time: 0.663979(s)
+Total time: 0.670299(s)
+Number of Sample Rays: 7463836954
+
+----------------------------------------
+Blocks: 1024  Threads: 512
+Number of Rays : 1000000000
+Window resolution : 1000
+Number of Blocks : 1024
+Threads/Block : 512
+Kernel time: 0.584561(s)
+Total time: 0.590853(s)
+Number of Sample Rays: 7463880122
+
+----------------------------------------
+Blocks: 1024  Threads: 1024
+Number of Rays : 1000000000
+Window resolution : 1000
+Number of Blocks : 1024
+Threads/Block : 1024
+Kernel time: 0.547816(s)
+Total time: 0.554029(s)
+Number of Sample Rays: 7463833099
+
+
+Running for 100^2 Grid
+----------------------------------------
+Blocks: 128  Threads: 128
+Number of Rays : 1000000000
+Window resolution : 100
+Number of Blocks : 128
+Threads/Block : 128
+Kernel time: 0.992024(s)
+Total time: 0.993177(s)
+Number of Sample Rays: 7464244835
+
+----------------------------------------
+Blocks: 128  Threads: 256
+Number of Rays : 1000000000
+Window resolution : 100
+Number of Blocks : 128
+Threads/Block : 256
+Kernel time: 0.695367(s)
+Total time: 0.696523(s)
+Number of Sample Rays: 7464388548
+
+----------------------------------------
+Blocks: 128  Threads: 512
+Number of Rays : 1000000000
+Window resolution : 100
+Number of Blocks : 128
+Threads/Block : 512
+Kernel time: 0.656972(s)
+Total time: 0.658108(s)
+Number of Sample Rays: 7464478573
+
+----------------------------------------
+Blocks: 128  Threads: 1024
+Number of Rays : 1000000000
+Window resolution : 100
+Number of Blocks : 128
+Threads/Block : 1024
+Kernel time: 0.651788(s)
+Total time: 0.652929(s)
+Number of Sample Rays: 7463680928
+
+----------------------------------------
+Blocks: 256  Threads: 128
+Number of Rays : 1000000000
+Window resolution : 100
+Number of Blocks : 256
+Threads/Block : 128
+Kernel time: 0.694017(s)
+Total time: 0.695184(s)
+Number of Sample Rays: 7463981224
+
+----------------------------------------
+Blocks: 256  Threads: 256
+Number of Rays : 1000000000
+Window resolution : 100
+Number of Blocks : 256
+Threads/Block : 256
+Kernel time: 0.658556(s)
+Total time: 0.659709(s)
+Number of Sample Rays: 7463873548
+
+----------------------------------------
+Blocks: 256  Threads: 512
+Number of Rays : 1000000000
+Window resolution : 100
+Number of Blocks : 256
+Threads/Block : 512
+Kernel time: 0.657631(s)
+Total time: 0.658776(s)
+Number of Sample Rays: 7464137529
+
+----------------------------------------
+Blocks: 256  Threads: 1024
+Number of Rays : 1000000000
+Window resolution : 100
+Number of Blocks : 256
+Threads/Block : 1024
+Kernel time: 0.654935(s)
+Total time: 0.656077(s)
+Number of Sample Rays: 7464286295
+
+----------------------------------------
+Blocks: 512  Threads: 128
+Number of Rays : 1000000000
+Window resolution : 100
+Number of Blocks : 512
+Threads/Block : 128
+Kernel time: 0.578085(s)
+Total time: 0.579234(s)
+Number of Sample Rays: 7464235344
+
+----------------------------------------
+Blocks: 512  Threads: 256
+Number of Rays : 1000000000
+Window resolution : 100
+Number of Blocks : 512
+Threads/Block : 256
+Kernel time: 0.660108(s)
+Total time: 0.661254(s)
+Number of Sample Rays: 7464025385
+
+----------------------------------------
+Blocks: 512  Threads: 512
+Number of Rays : 1000000000
+Window resolution : 100
+Number of Blocks : 512
+Threads/Block : 512
+Kernel time: 0.661664(s)
+Total time: 0.662798(s)
+Number of Sample Rays: 7464084410
+
+----------------------------------------
+Blocks: 512  Threads: 1024
+Number of Rays : 1000000000
+Window resolution : 100
+Number of Blocks : 512
+Threads/Block : 1024
+Kernel time: 0.579573(s)
+Total time: 0.580707(s)
+Number of Sample Rays: 7463852723
+
+----------------------------------------
+Blocks: 1024  Threads: 128
+Number of Rays : 1000000000
+Window resolution : 100
+Number of Blocks : 1024
+Threads/Block : 128
+Kernel time: 0.661834(s)
+Total time: 0.662974(s)
+Number of Sample Rays: 7464140995
+
+----------------------------------------
+Blocks: 1024  Threads: 256
+Number of Rays : 1000000000
+Window resolution : 100
+Number of Blocks : 1024
+Threads/Block : 256
+Kernel time: 0.622729(s)
+Total time: 0.623865(s)
+Number of Sample Rays: 7463924159
+
+----------------------------------------
+Blocks: 1024  Threads: 512
+Number of Rays : 1000000000
+Window resolution : 100
+Number of Blocks : 1024
+Threads/Block : 512
+Kernel time: 0.584671(s)
+Total time: 0.585812(s)
+Number of Sample Rays: 7464021081
+
+----------------------------------------
+Blocks: 1024  Threads: 1024
+Number of Rays : 1000000000
+Window resolution : 100
+Number of Blocks : 1024
+Threads/Block : 1024
+Kernel time: 0.547843(s)
+Total time: 0.548984(s)
+Number of Sample Rays: 7464389751
+
