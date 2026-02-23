@@ -1,0 +1,169 @@
+sinteractive --partition=gpu --gres=gpu:1 --account=mpcs51087 --time=00:20:00 --constraint=v100
+
+nvidia-smi
+
+module load gcc/13.2.0
+module load cuda/12.6
+
+
+tesla V100 -> 7.8 TFlops (peak)
+
+nvcc -arch=compute_70 -O3 raytracing_dp.cu -o raytrace
+
+
+v100 DP
+[singhania@midway3-0278 project2_final]$ ./raytrace 1000000000 1000 128 128
+Number of Rays : 1000000000
+Window resolution : 1000
+Number of Blocks : 128
+Threads/Block : 128
+Kernel time: 0.989660(s)
+Total time: 0.995573(s)
+Number of Sample Rays: 7464046902
+[singhania@midway3-0278 project2_final]$ ./raytrace 1000000000 1000 128 256
+Number of Rays : 1000000000
+Window resolution : 1000
+Number of Blocks : 128
+Threads/Block : 256
+Kernel time: 0.715389(s)
+Total time: 0.721250(s)
+Number of Sample Rays: 7464732645
+[singhania@midway3-0278 project2_final]$ ./raytrace 1000000000 1000 128 512
+Number of Rays : 1000000000
+Window resolution : 1000
+Number of Blocks : 128
+Threads/Block : 512
+Kernel time: 0.654822(s)
+Total time: 0.660695(s)
+Number of Sample Rays: 7464086738
+[singhania@midway3-0278 project2_final]$ ./raytrace 1000000000 1000 128 1024
+Number of Rays : 1000000000
+Window resolution : 1000
+Number of Blocks : 128
+Threads/Block : 1024
+Kernel time: 0.651100(s)
+Total time: 0.656990(s)
+Number of Sample Rays: 7464250452
+[singhania@midway3-0278 project2_final]$ ./raytrace 1000000000 1000 256 256
+Number of Rays : 1000000000
+Window resolution : 1000
+Number of Blocks : 256
+Threads/Block : 256
+Kernel time: 0.659690(s)
+Total time: 0.665564(s)
+Number of Sample Rays: 7463976332
+[singhania@midway3-0278 project2_final]$ ./raytrace 1000000000 1000 256 512
+Number of Rays : 1000000000
+Window resolution : 1000
+Number of Blocks : 256
+Threads/Block : 512
+Kernel time: 0.657426(s)
+Total time: 0.663297(s)
+Number of Sample Rays: 7464163391
+[singhania@midway3-0278 project2_final]$ ./raytrace 1000000000 1000 256 128
+Number of Rays : 1000000000
+Window resolution : 1000
+Number of Blocks : 256
+Threads/Block : 128
+Kernel time: 0.713147(s)
+Total time: 0.719034(s)
+Number of Sample Rays: 7463883565
+[singhania@midway3-0278 project2_final]$ ./raytrace 1000000000 1000 256 1024
+Number of Rays : 1000000000
+Window resolution : 1000
+Number of Blocks : 256
+Threads/Block : 1024
+Kernel time: 0.654974(s)
+Total time: 0.660895(s)
+Number of Sample Rays: 7463995004
+[singhania@midway3-0278 project2_final]$ ./raytrace 1000000000 1000 512 128
+Number of Rays : 1000000000
+Window resolution : 1000
+Number of Blocks : 512
+Threads/Block : 128
+Kernel time: 0.577871(s)
+Total time: 0.583905(s)
+Number of Sample Rays: 7464225449
+[singhania@midway3-0278 project2_final]$ ./raytrace 1000000000 1000 512 256
+Number of Rays : 1000000000
+Window resolution : 1000
+Number of Blocks : 512
+Threads/Block : 256
+Kernel time: 0.659970(s)
+Total time: 0.665859(s)
+Number of Sample Rays: 7463795185
+[singhania@midway3-0278 project2_final]$ ./raytrace 1000000000 1000 512 512
+Number of Rays : 1000000000
+Window resolution : 1000
+Number of Blocks : 512
+Threads/Block : 512
+Kernel time: 0.661135(s)
+Total time: 0.667039(s)
+Number of Sample Rays: 7463980552
+[singhania@midway3-0278 project2_final]$ ./raytrace 1000000000 1000 512 1024
+Number of Rays : 1000000000
+Window resolution : 1000
+Number of Blocks : 512
+Threads/Block : 1024
+Kernel time: 0.595163(s)
+Total time: 0.601049(s)
+Number of Sample Rays: 7464103607
+[singhania@midway3-0278 project2_final]$ ./raytrace 1000000000 1000 1024 128
+Number of Rays : 1000000000
+Window resolution : 1000
+Number of Blocks : 1024
+Threads/Block : 128
+Kernel time: 0.702645(s)
+Total time: 0.708504(s)
+Number of Sample Rays: 7463737416
+[singhania@midway3-0278 project2_final]$ ./raytrace 1000000000 1000 1024 256
+Number of Rays : 1000000000
+Window resolution : 1000
+Number of Blocks : 1024
+Threads/Block : 256
+Kernel time: 0.622749(s)
+Total time: 0.628630(s)
+Number of Sample Rays: 7464167709
+[singhania@midway3-0278 project2_final]$ ./raytrace 1000000000 1000 1024 512
+Number of Rays : 1000000000
+Window resolution : 1000
+Number of Blocks : 1024
+Threads/Block : 512
+Kernel time: 0.584457(s)
+Total time: 0.590335(s)
+Number of Sample Rays: 7464322900
+[singhania@midway3-0278 project2_final]$ ./raytrace 1000000000 1000 1024 1024
+Number of Rays : 1000000000
+Window resolution : 1000
+Number of Blocks : 1024
+Threads/Block : 1024
+Kernel time: 0.547814(s)
+Total time: 0.553686(s)
+Number of Sample Rays: 7464623635
+
+
+
+Blocks  Threads  Kernel Time
+128     128      0.989660s   <- slowest
+128     256      0.715389s
+128     512      0.654822s
+128     1024     0.651100s
+256     128      0.713147s
+256     256      0.659690s
+256     512      0.657426s
+256     1024     0.654974s
+512     128      0.577871s   <- interesting outlier
+512     256      0.659970s
+512     512      0.661135s
+512     1024     0.595163s
+1024    128      0.702645s
+1024    256      0.622749s
+1024    512      0.584457s
+1024    1024     0.547814s   <- fastest
+
+
+
+
+
+
+

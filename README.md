@@ -37,10 +37,10 @@ python3 snapshot.py                  # render output image
 
 ```bash
 # Serial
-gcc -O3 -march=native -Wall -ffast-math raytracing_serial.c timer.c pcg_basic.c -lm -o ray
+gcc-15 -O3 -march=native -Wall -ffast-math raytracing_serial.c pcg_basic.c -lm -o ray
 
 # OpenMP
-gcc -O3 -march=native -Wall -ffast-math -fopenmp raytracing_omp.c timer.c pcg_basic.c -lm -o ray_omp
+gcc-15 -O3 -march=native -Wall -ffast-math -fopenmp raytracing_omp.c pcg_basic.c -lm -o ray_omp
 
 # CUDA
 nvcc -arch=compute_70 -O3 raytracing_gpu.cu -o ray_gpu
